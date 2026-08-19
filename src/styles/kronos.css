@@ -1,0 +1,593 @@
+/* =========================================================================
+   KRONOS STRENGTH — sistema visual
+   Tailwind resuelve layout y spacing; este archivo define marca, tipografía
+   y motion. Los tokens viven en :root para que tailwind.config.js los lea.
+   ========================================================================= */
+
+:root {
+  --obsidian: #0a0a0a;
+  --graphite: #121212;
+  --steel: #1f1f1f;
+  --crimson: #ff1e1e;
+  --blood: #e60000;
+  --chalk: #ededed;
+  --ash: #7a7a7a;
+  --smoke: #9a9a9a;
+  --dust: #b5b5b5;
+}
+
+html {
+  background: var(--obsidian);
+  scroll-behavior: smooth;
+}
+
+.k-root {
+  background: var(--obsidian);
+  color: var(--chalk);
+  font-family: "Barlow", system-ui, sans-serif;
+  font-weight: 300;
+  -webkit-font-smoothing: antialiased;
+  overflow-x: hidden;
+}
+.k-root *,
+.k-root *::before,
+.k-root *::after {
+  box-sizing: border-box;
+}
+
+/* ---------- TIPOGRAFÍA ---------- */
+.k-display {
+  font-family: "Anton", Impact, sans-serif;
+  font-weight: 400;
+  text-transform: uppercase;
+  letter-spacing: -0.01em;
+  line-height: 0.86;
+}
+.k-mono {
+  font-family: "JetBrains Mono", ui-monospace, monospace;
+  text-transform: uppercase;
+}
+.k-eyebrow {
+  font-family: "JetBrains Mono", ui-monospace, monospace;
+  font-size: 0.65rem;
+  letter-spacing: 0.34em;
+  text-transform: uppercase;
+  color: var(--ash);
+}
+.k-eyebrow--tight {
+  letter-spacing: 0.18em;
+}
+.k-tiny {
+  font-size: 0.63rem;
+  letter-spacing: 0.22em;
+  line-height: 1.5;
+}
+.k-micro {
+  font-size: 0.6rem;
+  letter-spacing: 0.2em;
+  line-height: 1.5;
+}
+.k-red {
+  color: var(--crimson);
+}
+.k-hollow {
+  color: transparent;
+  -webkit-text-stroke: 2px var(--crimson);
+}
+@media (max-width: 640px) {
+  .k-hollow {
+    -webkit-text-stroke-width: 1.5px;
+  }
+}
+
+.k-tick {
+  display: inline-block;
+  width: 6px;
+  height: 6px;
+  background: var(--crimson);
+  transform: rotate(45deg);
+}
+.k-rule {
+  height: 1px;
+  background: var(--steel);
+  border: 0;
+}
+
+/* Salto al contenido: visible sólo con teclado */
+.k-skip {
+  position: absolute;
+  left: -9999px;
+  top: 0;
+  z-index: 100;
+  padding: 0.8rem 1.2rem;
+  background: var(--crimson);
+  color: #fff;
+  font-family: "JetBrains Mono", monospace;
+  font-size: 0.7rem;
+  letter-spacing: 0.18em;
+  text-transform: uppercase;
+}
+.k-skip:focus {
+  left: 0;
+}
+
+/* ---------- NAV ---------- */
+.k-nav {
+  position: fixed;
+  top: 0;
+  left: 0;
+  right: 0;
+  z-index: 60;
+  transition: background 0.4s ease, border-color 0.4s ease, backdrop-filter 0.4s ease;
+  border-bottom: 1px solid transparent;
+}
+.k-nav--solid {
+  background: rgba(10, 10, 10, 0.86);
+  backdrop-filter: blur(14px);
+  border-bottom-color: var(--steel);
+}
+.k-navlink {
+  font-family: "JetBrains Mono", monospace;
+  font-size: 0.7rem;
+  letter-spacing: 0.2em;
+  text-transform: uppercase;
+  color: var(--ash);
+  text-decoration: none;
+  position: relative;
+  padding: 0.35rem 0;
+  transition: color 0.25s ease;
+}
+.k-navlink::after {
+  content: "";
+  position: absolute;
+  left: 0;
+  bottom: 0;
+  height: 1px;
+  width: 0;
+  background: var(--crimson);
+  transition: width 0.3s ease;
+}
+.k-navlink:hover {
+  color: var(--chalk);
+}
+.k-navlink:hover::after {
+  width: 100%;
+}
+.k-burger {
+  width: 26px;
+  height: 14px;
+  position: relative;
+}
+.k-burger span {
+  position: absolute;
+  left: 0;
+  height: 1.5px;
+  width: 100%;
+  background: var(--chalk);
+  transition: transform 0.3s ease, opacity 0.2s ease, width 0.3s ease;
+}
+.k-burger span:nth-child(1) {
+  top: 0;
+}
+.k-burger span:nth-child(2) {
+  top: 6px;
+  width: 60%;
+  background: var(--crimson);
+}
+.k-burger span:nth-child(3) {
+  top: 12px;
+}
+.k-burger--open span:nth-child(1) {
+  transform: translateY(6px) rotate(45deg);
+}
+.k-burger--open span:nth-child(2) {
+  opacity: 0;
+}
+.k-burger--open span:nth-child(3) {
+  transform: translateY(-6px) rotate(-45deg);
+}
+.k-drawer {
+  overflow: hidden;
+  max-height: 0;
+  transition: max-height 0.45s cubic-bezier(0.16, 1, 0.3, 1);
+  background: var(--obsidian);
+  border-bottom: 1px solid var(--steel);
+}
+.k-drawer--open {
+  max-height: 380px;
+}
+.k-drawer__link {
+  font-size: 0.8rem;
+  letter-spacing: 0.18em;
+  color: var(--chalk);
+  border-bottom: 1px solid #191919;
+}
+
+/* ---------- BOTONES ---------- */
+.k-btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.7rem;
+  font-family: "JetBrains Mono", monospace;
+  font-size: 0.72rem;
+  letter-spacing: 0.18em;
+  text-transform: uppercase;
+  padding: 0.95rem 1.6rem;
+  border: 1px solid var(--crimson);
+  color: var(--chalk);
+  background: transparent;
+  cursor: pointer;
+  transition: box-shadow 0.35s ease, background 0.35s ease, transform 0.2s ease;
+}
+.k-btn:hover {
+  background: rgba(255, 30, 30, 0.1);
+  box-shadow: 0 0 0 1px var(--crimson), 0 0 28px rgba(255, 30, 30, 0.45),
+    inset 0 0 24px rgba(255, 30, 30, 0.12);
+}
+.k-btn:active {
+  transform: translateY(1px);
+}
+.k-btn--solid {
+  background: var(--blood);
+  border-color: var(--blood);
+  color: #fff;
+}
+.k-btn--solid:hover {
+  background: var(--crimson);
+  box-shadow: 0 0 34px rgba(255, 30, 30, 0.6);
+}
+.k-btn--ghost {
+  border-color: var(--steel);
+  color: var(--ash);
+}
+.k-btn--ghost:hover {
+  border-color: var(--chalk);
+  color: var(--chalk);
+  box-shadow: none;
+  background: transparent;
+}
+.k-root :focus-visible {
+  outline: 2px solid var(--crimson);
+  outline-offset: 3px;
+}
+
+/* ---------- HERO ---------- */
+.k-hero {
+  position: relative;
+  min-height: 100svh;
+  isolation: isolate;
+}
+.k-hero__media {
+  position: absolute;
+  inset: 0;
+  z-index: -2;
+  background: #000;
+}
+.k-hero__media img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: center 28%;
+  filter: grayscale(0.55) contrast(1.15) brightness(0.55);
+}
+.k-hero__grade {
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+  background: radial-gradient(120% 90% at 78% 12%, rgba(230, 0, 0, 0.28) 0%, rgba(230, 0, 0, 0) 55%),
+    linear-gradient(180deg, rgba(10, 10, 10, 0.92) 0%, rgba(10, 10, 10, 0.42) 38%, rgba(10, 10, 10, 0.96) 100%),
+    linear-gradient(90deg, rgba(10, 10, 10, 0.95) 0%, rgba(10, 10, 10, 0.25) 60%);
+}
+.k-hero__scan {
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+  pointer-events: none;
+  opacity: 0.35;
+  background: repeating-linear-gradient(180deg, rgba(255, 255, 255, 0.035) 0 1px, transparent 1px 4px);
+}
+.k-h1 {
+  font-size: clamp(3.4rem, 13.5vw, 11.5rem);
+}
+.k-h2 {
+  font-size: clamp(2.4rem, 6vw, 4.5rem);
+}
+.k-fadeup {
+  opacity: 0;
+  transform: translateY(26px);
+  animation: kFadeUp 0.9s cubic-bezier(0.16, 1, 0.3, 1) forwards;
+}
+@keyframes kFadeUp {
+  to {
+    opacity: 1;
+    transform: none;
+  }
+}
+
+/* ---------- HUD DE RONDA (elemento firma) ---------- */
+.k-hud {
+  border: 1px solid var(--steel);
+  background: rgba(18, 18, 18, 0.72);
+  backdrop-filter: blur(8px);
+}
+.k-hud__ring {
+  transform: rotate(-90deg);
+}
+.k-hud__track {
+  stroke: #242424;
+}
+.k-hud__prog {
+  stroke: var(--crimson);
+  transition: stroke-dashoffset 0.25s linear, stroke 0.3s ease;
+}
+.k-hud__prog--rest {
+  stroke: #4a4a4a;
+}
+.k-pulse {
+  animation: kPulse 1.8s ease-in-out infinite;
+}
+@keyframes kPulse {
+  0%,
+  100% {
+    opacity: 1;
+  }
+  50% {
+    opacity: 0.28;
+  }
+}
+
+/* ---------- BANDA DE DATOS ---------- */
+.k-band {
+  border-top: 1px solid var(--steel);
+  border-bottom: 1px solid var(--steel);
+  background: var(--graphite);
+}
+.k-band__cell + .k-band__cell {
+  border-left: 1px solid var(--steel);
+}
+
+/* ---------- TARJETAS DE DISCIPLINA ---------- */
+.k-card {
+  position: relative;
+  overflow: hidden;
+  border: 1px solid var(--steel);
+  background: var(--graphite);
+  min-height: 280px;
+  display: flex;
+  flex-direction: column;
+  justify-content: flex-end;
+  transition: border-color 0.4s ease, transform 0.5s cubic-bezier(0.16, 1, 0.3, 1);
+}
+.k-card img {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  filter: grayscale(1) brightness(0.42) contrast(1.2);
+  transition: transform 1.1s cubic-bezier(0.16, 1, 0.3, 1), filter 0.6s ease;
+}
+.k-card__veil {
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(
+    180deg,
+    rgba(10, 10, 10, 0.15) 0%,
+    rgba(10, 10, 10, 0.82) 68%,
+    rgba(10, 10, 10, 0.97) 100%
+  );
+  transition: background 0.5s ease;
+}
+.k-card__beam {
+  position: absolute;
+  inset: 0;
+  opacity: 0;
+  transition: opacity 0.5s ease;
+  background: radial-gradient(70% 55% at 50% 105%, rgba(255, 30, 30, 0.42) 0%, rgba(255, 30, 30, 0) 70%);
+}
+.k-card__edge {
+  position: absolute;
+  left: 0;
+  bottom: 0;
+  height: 2px;
+  width: 0;
+  background: var(--crimson);
+  transition: width 0.55s cubic-bezier(0.16, 1, 0.3, 1);
+}
+.k-card:hover {
+  border-color: #3a1010;
+  transform: translateY(-4px);
+}
+.k-card:hover img {
+  transform: scale(1.07);
+  filter: grayscale(0.35) brightness(0.55) contrast(1.15);
+}
+.k-card:hover .k-card__beam {
+  opacity: 1;
+}
+.k-card:hover .k-card__edge {
+  width: 100%;
+}
+.k-card__body {
+  position: relative;
+  padding: 1.6rem;
+}
+
+.k-filter {
+  font-family: "JetBrains Mono", monospace;
+  font-size: 0.68rem;
+  letter-spacing: 0.2em;
+  text-transform: uppercase;
+  padding: 0.5rem 0.9rem;
+  border: 1px solid var(--steel);
+  background: transparent;
+  color: var(--ash);
+  cursor: pointer;
+  transition: all 0.3s ease;
+}
+.k-filter:hover {
+  color: var(--chalk);
+  border-color: #3a3a3a;
+}
+.k-filter--on {
+  color: #fff;
+  border-color: var(--crimson);
+  background: rgba(255, 30, 30, 0.12);
+  box-shadow: inset 0 0 18px rgba(255, 30, 30, 0.14);
+}
+
+/* ---------- GRILLAS ---------- */
+/* Grilla asimétrica 7/5: el ritmo de anchos es parte de la identidad,
+   por eso vive acá y no en utilidades sueltas repartidas por el JSX. */
+.k-grid {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: 1rem;
+}
+.k-grid .k-card {
+  min-height: 300px;
+}
+@media (min-width: 820px) {
+  .k-grid {
+    grid-template-columns: repeat(12, 1fr);
+  }
+  .k-grid .k-card {
+    min-height: 340px;
+  }
+  .k-w7 {
+    grid-column: span 7;
+  }
+  .k-w5 {
+    grid-column: span 5;
+  }
+}
+
+.k-band__grid {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+}
+.k-plans {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: 1rem;
+}
+.k-foot__grid {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: 3rem;
+}
+@media (min-width: 900px) {
+  .k-band__grid {
+    grid-template-columns: repeat(4, 1fr);
+  }
+  .k-plans {
+    grid-template-columns: repeat(2, 1fr);
+  }
+  .k-foot__grid {
+    grid-template-columns: 5fr 3fr 4fr;
+  }
+}
+.k-hero__grid {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: 2.5rem;
+  align-items: end;
+}
+@media (min-width: 1024px) {
+  .k-hero__grid {
+    grid-template-columns: 2fr 1fr;
+  }
+  .k-hero__hud {
+    justify-content: flex-end;
+  }
+}
+.k-hero__hud {
+  display: flex;
+}
+
+/* ---------- PRECIOS ---------- */
+.k-plan {
+  position: relative;
+  border: 1px solid var(--steel);
+  background: var(--graphite);
+  padding: 2.2rem;
+  text-align: left;
+  cursor: pointer;
+  width: 100%;
+  transition: border-color 0.4s ease, box-shadow 0.4s ease, background 0.4s ease;
+}
+.k-plan:hover {
+  border-color: #3a3a3a;
+}
+.k-plan--on {
+  border-color: var(--crimson);
+  background: #140d0d;
+  box-shadow: 0 0 46px rgba(255, 30, 30, 0.16), inset 0 0 40px rgba(255, 30, 30, 0.05);
+}
+.k-plan__flag {
+  position: absolute;
+  top: -1px;
+  right: -1px;
+  background: var(--blood);
+  color: #fff;
+  font-family: "JetBrains Mono", monospace;
+  font-size: 0.6rem;
+  letter-spacing: 0.2em;
+  padding: 0.35rem 0.7rem;
+}
+.k-summary {
+  border: 1px solid var(--steel);
+  background: var(--graphite);
+}
+.k-switch {
+  display: inline-flex;
+  border: 1px solid var(--steel);
+  background: var(--graphite);
+}
+.k-switch button {
+  font-family: "JetBrains Mono", monospace;
+  font-size: 0.68rem;
+  letter-spacing: 0.16em;
+  text-transform: uppercase;
+  padding: 0.6rem 1.1rem;
+  background: transparent;
+  border: 0;
+  color: var(--ash);
+  cursor: pointer;
+  transition: all 0.3s ease;
+}
+.k-switch button.k-switch--on {
+  background: var(--crimson);
+  color: #fff;
+}
+.k-check {
+  color: var(--crimson);
+  flex-shrink: 0;
+}
+
+/* ---------- FOOTER ---------- */
+.k-foot {
+  border-top: 1px solid var(--steel);
+  background: var(--graphite);
+}
+.k-hours {
+  border-top: 1px solid var(--steel);
+}
+.k-hours__row {
+  display: flex;
+  justify-content: space-between;
+  padding: 0.55rem 0;
+  border-bottom: 1px solid #191919;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+  .k-root *,
+  .k-root *::before,
+  .k-root *::after {
+    animation: none !important;
+    transition-duration: 0.01ms !important;
+  }
+}
